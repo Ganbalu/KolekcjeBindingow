@@ -10,15 +10,17 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Label Content="Lista Produktów" HorizontalContentAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="White" Background="DodgerBlue"/>
-        <DataGrid Grid.Row="1" x:Name="dtgLista">
+        <DataGrid Grid.Row="1" x:Name="dtgLista" AutoGenerateColumns="False">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Symbol"/>
-                <DataGridTextColumn Header="Nazwa"/>
-                <DataGridTextColumn Header="Ilość"/>
-                <DataGridTextColumn Header="Magazyn"/>
+                <DataGridTextColumn Header="Symbol" Width="*" Binding="{Binding Symbol}"/>
+                <DataGridTextColumn Header="Nazwa" Width="*" Binding="{Binding Nazwa}"/>
+                <DataGridTextColumn Header="Ilość" Width="*" Binding="{Binding LiczbaSztuk}"/>
+                <DataGridTextColumn Header="Magazyn" Width="*" Binding="{Binding Magazyn}"/>
             </DataGrid.Columns>
         </DataGrid>
+        <Button Content="Usun" Grid.Row="2" Width="120" Height="60" x:Name="UsunProdukt" Click="UsunProdukt_Click"/> 
     </Grid>
 </Window>

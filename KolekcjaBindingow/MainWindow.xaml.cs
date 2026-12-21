@@ -34,5 +34,10 @@ namespace KolekcjaBindingow
             _listaProduktow.Add(new Produkt("SL-09", "długopis kulkowy", 288, "Katowice 2"));
             dtgLista.ItemsSource = _listaProduktow;
         }
+
+        private void UsunProdukt_Click(object sender, RoutedEventArgs e)
+        {
+            _listaProduktow.Remove((Produkt)dtgLista.SelectedItem);
+        }
     }
 }
