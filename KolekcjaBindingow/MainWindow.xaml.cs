@@ -37,7 +37,23 @@ namespace KolekcjaBindingow
 
         private void UsunProdukt_Click(object sender, RoutedEventArgs e)
         {
-            _listaProduktow.Remove((Produkt)dtgLista.SelectedItem);
+            var toDelete = (Produkt)dtgLista.SelectedItem;
+            MessageBox.Show("Czy na pewno chcesz usunąć produkt\n" + toDelete.ToString());
+            _listaProduktow.Remove(toDelete);
+           
+        }
+
+        private void DodajProdukt_Click(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(LiczbaSztuk.Text, out int liczbaSztuk))
+            {
+                _listaProduktow.Add(new Produkt(Symbol.Text, Nazwa.Text, liczbaSztuk, Magazyn.Text));
+                Symbol.Text = string.Empty;
+                Nazwa.Text = string.Empty;
+                LiczbaSztuk.Text = string.Empty;
+                Magazyn.Text = string.Empty;
+            }
+           
         }
     }
 }

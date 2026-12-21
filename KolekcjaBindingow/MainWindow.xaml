@@ -6,21 +6,68 @@
         xmlns:local="clr-namespace:KolekcjaBindingow"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <Style TargetType="DataGridCell" x:Key="MyDataGridRow">
+            <Setter Property="Background" Value="#fff"/>
+            <Setter Property="BorderBrush" Value="#f0f0f0"/>
+            <Setter Property="BorderThickness" Value="0.1"/>
+            <Setter Property="Padding" Value="1,1,1,1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Bisque"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="DataGridCell" x:Key="NumberCell">
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Bisque"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="2*"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
         <Label Content="Lista Produktów" HorizontalContentAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="White" Background="DodgerBlue"/>
-        <DataGrid Grid.Row="1" x:Name="dtgLista" AutoGenerateColumns="False">
+            <DataGrid Grid.Row="1" x:Name="dtgLista" AutoGenerateColumns="False" SelectionMode="Single" IsReadOnly="True" GridLinesVisibility="None" Background="Transparent" AlternatingRowBackground="AliceBlue" BorderThickness="0" CellStyle="{StaticResource MyDataGridRow}">
+               
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Symbol" Width="*" Binding="{Binding Symbol}"/>
+                <DataGridTextColumn Header="Symbol" Width="auto" Binding="{Binding Symbol}" />
                 <DataGridTextColumn Header="Nazwa" Width="*" Binding="{Binding Nazwa}"/>
-                <DataGridTextColumn Header="Ilość" Width="*" Binding="{Binding LiczbaSztuk}"/>
-                <DataGridTextColumn Header="Magazyn" Width="*" Binding="{Binding Magazyn}"/>
+                <DataGridTextColumn Header="Ilość" Width="auto" Binding="{Binding LiczbaSztuk}" CellStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Magazyn" Width="auto" Binding="{Binding Magazyn}"/>
             </DataGrid.Columns>
         </DataGrid>
-        <Button Content="Usun" Grid.Row="2" Width="120" Height="60" x:Name="UsunProdukt" Click="UsunProdukt_Click"/> 
+        <Button Content="Usun" Grid.Row="2" Width="120" Height="60" x:Name="UsunProdukt" Click="UsunProdukt_Click"/>
+        <Label Content="Dodaj Produkt" HorizontalContentAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="White" Background="BlanchedAlmond" Grid.Column="1"/>
+        <StackPanel Grid.Column="1" Grid.RowSpan="2" Grid.Row="1" Background="AliceBlue" Name="FormDodaj">
+            <Label Content="Symbol" HorizontalAlignment="Left" FontWeight="Bold"/>
+            <TextBox Height="24" Margin="5" Name="Symbol"/>
+            <Label Content="Nazwa" HorizontalAlignment="Left" FontWeight="Bold"/>
+            <TextBox Height="24" Margin="5" Name="Nazwa"/>
+            <Label Content="Ilość" HorizontalAlignment="Left" FontWeight="Bold"/>
+            <TextBox Height="24" Margin="5" Name="LiczbaSztuk"/>
+            <Label Content="Magazyn" HorizontalAlignment="Left" FontWeight="Bold"/>
+            <TextBox Height="24" Margin="5" Name="Magazyn"/>
+            <Button Content="Dodaj" Grid.Row="2" Width="120" Height="60" x:Name="DodajProdukt" Grid.Column="1" Margin="0,60,0,0" Click="DodajProdukt_Click"/>
+        </StackPanel>
     </Grid>
+
 </Window>

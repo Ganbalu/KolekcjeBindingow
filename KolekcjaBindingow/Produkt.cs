@@ -19,6 +19,13 @@ namespace KolekcjaBindingow
             LiczbaSztuk = lszt;
             Magazyn = mag;
         }
+        public Produkt()
+        {
+            Symbol = String.Empty;
+            Nazwa = String.Empty;
+            LiczbaSztuk = 0;
+            Magazyn = String.Empty;
+        }
 
         public override string ToString()
         {
